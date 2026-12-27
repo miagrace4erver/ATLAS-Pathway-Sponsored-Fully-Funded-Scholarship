@@ -131,6 +131,21 @@ test("review confirmation auto-selects only on Continue and leaves the service f
   assert.doesNotMatch(script, /\$\("#contact-consent"\)\.checked/);
 });
 
+test("Next stays clickable and validates before advancing each enrollment step", () => {
+  const script = read("script.js");
+  const html = read("index.html");
+  const build = read("scripts/build-pages.js");
+  assert.match(html, /<script src="form-validation\.js" defer><\/script>/);
+  assert.match(build, /"form-validation\.js"/);
+  assert.match(script, /button\.disabled = false/);
+  assert.match(script, /if \(!validateStep\(\)\) return;[\s\S]*?journey\.step \+= 1;/);
+  assert.match(script, /enrollmentForm\.addEventListener\("submit", \(event\) => \{\s*event\.preventDefault\(\);\s*\$\("#enrollment-next"\)\.click\(\);/);
+  for (const target of ["educationCountry-trigger", "current-level-select", "desired-level-select", "course-search", "applicant-name", "applicant-email", "phone-number"]) {
+    assert.ok(script.includes(`#${target}`), `Step validation should identify ${target}`);
+  }
+  assert.match(script, /for \(const type of \["residence", "nationality"\]\)[\s\S]*?\$\(`#\$\{type\}-trigger`\)/);
+});
+
 test("hero image uses the local organic starburst mask and has no image badge", () => {
   const html = read("index.html");
   const styles = read("styles.css");

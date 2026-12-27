@@ -182,6 +182,29 @@ test("Pages health and payment config use D1 and expose only public checkout ter
   }
 });
 
+test("Pages checkout remains unavailable without the server-side LIVE secret", async () => {
+  const fixture = await createFixture();
+  try {
+    const env = runtime(fixture.db);
+    delete env.PAYSTACK_SECRET_KEY;
+    const config = await fixture.handlePaymentApi(new Request("https://pathway.example/api/payment-config"), env);
+    assert.equal((await config.json()).configured, false);
+    let paystackCalls = 0;
+    const response = await fixture.handlePaymentApi(
+      new Request("https://pathway.example/api/payments/initialize", {
+        method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(enrollment()),
+      }),
+      env,
+      async () => { paystackCalls += 1; throw new Error("Paystack must not be called without configuration"); },
+    );
+    assert.equal(response.status, 503);
+    assert.equal(paystackCalls, 0);
+  } finally {
+    fixture.sqlite.close();
+    fs.rmSync(fixture.directory, { recursive: true, force: true });
+  }
+});
+
 test("Pages initialization redirects to the genuine hosted URL and is idempotent", async () => {
   const fixture = await createFixture();
   try {

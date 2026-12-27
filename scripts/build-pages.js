@@ -22,6 +22,7 @@ const publicFiles = [
   "institution-page.js",
   "scholarship-page.js",
   "payment-adapter.js",
+  "form-validation.js",
 ];
 
 fs.rmSync(output, { recursive: true, force: true });

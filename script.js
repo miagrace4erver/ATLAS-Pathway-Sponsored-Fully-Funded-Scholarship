@@ -595,6 +595,8 @@
     );
   }
   function setCurrent(value) {
+    window.PATHWAY_FORM_VALIDATION.clear($("#current-level-select"));
+    window.PATHWAY_FORM_VALIDATION.clear($("#current-level-other"));
     journey.current = value;
     if (value !== "Other") journey.currentOther = "";
     journey.desired = "";
@@ -613,6 +615,8 @@
     updateContinueState();
   }
   function setDesired(value) {
+    window.PATHWAY_FORM_VALIDATION.clear($("#desired-level-select"));
+    window.PATHWAY_FORM_VALIDATION.clear($("#desired-level-other"));
     journey.desired = value;
     if (!value.startsWith("Other")) journey.desiredOther = "";
     journey.field = "";
@@ -1011,6 +1015,8 @@
         state.value = type === "educationCountry" ? country.code : country.name;
         state.other = false;
         state.query = "";
+        window.PATHWAY_FORM_VALIDATION.clear($(`#${type}-trigger`));
+        window.PATHWAY_FORM_VALIDATION.clear($(`#${type}-other`));
         $(`#${type}-value`).innerHTML = `<span class="country-value"><img src="${escapeHTML(country.flag)}" alt="" width="20" height="15" /><span>${escapeHTML(country.name)}</span><small>${escapeHTML(country.code)}</small></span>`;
         $(`#${type}-menu`).hidden = true;
         $(`#${type}-trigger`).setAttribute("aria-expanded", "false");
@@ -1026,6 +1032,7 @@
       state.value = "";
       state.other = true;
       state.query = "";
+      window.PATHWAY_FORM_VALIDATION.clear($(`#${type}-trigger`));
       $(`#${type}-value`).textContent = "Enter manually";
       $(`#${type}-menu`).hidden = true;
       $(`#${type}-trigger`).setAttribute("aria-expanded", "false");
@@ -1053,6 +1060,7 @@
         journey.phoneCountry = countries.find(
           (item) => item.code === button.dataset.countryCode,
         );
+        window.PATHWAY_FORM_VALIDATION.clear($("#phone-country-button"));
         $("#phone-country-value").innerHTML = `<img src="${escapeHTML(journey.phoneCountry.flag)}" alt="" width="20" height="15" /> ${escapeHTML(journey.phoneCountry.dial)}`;
         $("#phone-country-button").setAttribute("aria-label", `${journey.phoneCountry.name} ${journey.phoneCountry.dial}`);
         $("#phone-country-button").setAttribute("aria-expanded", "false");
@@ -1069,6 +1077,7 @@
         code: "CUSTOM",
         dial: "",
       };
+      window.PATHWAY_FORM_VALIDATION.clear($("#phone-country-button"));
       $("#phone-country-button").setAttribute("aria-label", "Enter a country name and calling code");
       $("#phone-country-value").textContent = "Enter manually";
       $("#phone-country-button").setAttribute("aria-expanded", "false");
@@ -1113,7 +1122,9 @@
       );
     else if (journey.step === 4) ok = true;
     else ok = journey.step === 5;
-    button.disabled = journey.step === 3 ? false : !ok;
+    // Keep Continue available so validation can guide the student to the first
+    // missing field instead of silently blocking the action.
+    button.disabled = false;
     if (journey.step === 4) {
       const confirmed = $("#review-consent").checked;
       button.classList.toggle("is-confirmed", confirmed);
@@ -1126,9 +1137,9 @@
   }
   function showPersonalError(message, target) {
     const error = $("#personal-information-error");
-    error.textContent = message;
-    error.hidden = false;
-    target?.focus();
+    error.textContent = "";
+    error.hidden = true;
+    window.PATHWAY_FORM_VALIDATION.show(target, message);
   }
   function isPhoneNumberValid(rawNumber, selectedCountry) {
     const input = String(rawNumber || "").trim();
@@ -1155,34 +1166,40 @@
     }
   }
   function validateStep() {
-    if (
-      journey.step === 0 &&
-      (pickerValue("educationCountry").length < 2 || !journey.current ||
-        (journey.current === "Other" && journey.currentOther.trim().length < 2))
-    ) {
-      if (pickerValue("educationCountry").length < 2) {
-        if (journey.educationCountry.other) $("#educationCountry-other").focus();
-        else $("#educationCountry-trigger").focus();
+    if (journey.step === 0) {
+      const country = pickerValue("educationCountry").trim();
+      if (country.length < 2 || country.length > 100) {
+        showPersonalError(
+          "Choose or enter the country where you studied.",
+          journey.educationCountry.other ? $("#educationCountry-other") : $("#educationCountry-trigger"),
+        );
+        return false;
       }
-      else if (journey.current === "Other") $("#current-level-other").focus();
-      else $("#current-level-select").focus();
-      return false;
+      if (!journey.current) {
+        showPersonalError("Choose your current educational level.", $("#current-level-select"));
+        return false;
+      }
+      if (journey.current === "Other" && journey.currentOther.trim().length < 2) {
+        showPersonalError("Enter your current educational level.", $("#current-level-other"));
+        return false;
+      }
     }
-    if (
-      journey.step === 1 &&
-      (!journey.desired ||
-        (journey.desired.startsWith("Other") &&
-          journey.desiredOther.trim().length < 2))
-    ) {
-      if (journey.desired.startsWith("Other"))
-        $("#desired-level-other").focus();
-      else $("#desired-level-select").focus();
-      return false;
+    if (journey.step === 1) {
+      if (!journey.desired) {
+        showPersonalError("Choose the education level you want to pursue next.", $("#desired-level-select"));
+        return false;
+      }
+      if (journey.desired.startsWith("Other") && journey.desiredOther.trim().length < 2) {
+        showPersonalError("Enter the next study level you want to pursue.", $("#desired-level-other"));
+        return false;
+      }
     }
     if (journey.step === 2) {
       if (!courseValid()) {
-        $("#course-search").focus();
-        renderCourseOptions(true);
+        const manualCourse = !$("#custom-programme-wrap").hidden;
+        const target = manualCourse ? $("#custom-programme") : $("#course-search");
+        if (!manualCourse) renderCourseOptions(true);
+        showPersonalError("Choose a programme or enter a programme name.", target);
         return false;
       }
     }
@@ -1202,12 +1219,21 @@
         showPersonalError("Enter a valid email address.", email);
         return false;
       }
-      if (!journey.phoneCountry?.dial) {
+      if (!journey.phoneCountry) {
         showPersonalError("Choose your phone country and calling code.", $("#phone-country-button"));
         return false;
       }
-      if (journey.phoneCountry.code === "CUSTOM" && journey.phoneCountry.name.trim().length < 2) {
-        showPersonalError("Enter the country or territory for your custom calling code.", $("#phone-country-name"));
+      if (journey.phoneCountry.code === "CUSTOM") {
+        if (journey.phoneCountry.name.trim().length < 2) {
+          showPersonalError("Enter the country or territory for your custom calling code.", $("#phone-country-name"));
+          return false;
+        }
+        if (!/^\+[1-9]\d{0,3}$/.test(journey.phoneCountry.dial)) {
+          showPersonalError("Enter a valid international calling code, such as +233.", $("#phone-country-other"));
+          return false;
+        }
+      } else if (!journey.phoneCountry.dial) {
+        showPersonalError("Choose your phone country and calling code.", $("#phone-country-button"));
         return false;
       }
       if (!phone.value.trim()) {
@@ -1235,6 +1261,7 @@
       $("#personal-information-error").hidden = true;
     }
     if (journey.step === 4 && !$("#review-consent").checked) {
+      showPersonalError("Confirm that you have reviewed these details.", $("#review-consent"));
       return false;
     }
     return true;
@@ -1276,9 +1303,18 @@
       .join("");
   }
   function setupEvents() {
-    $("#enrollment-form").addEventListener("submit", (event) => {
+    const enrollmentForm = $("#enrollment-form");
+    enrollmentForm.addEventListener("submit", (event) => {
       event.preventDefault();
+      $("#enrollment-next").click();
     });
+    for (const eventName of ["input", "change"]) {
+      enrollmentForm.addEventListener(eventName, (event) => {
+        if (event.target.matches("input, select, button")) {
+          window.PATHWAY_FORM_VALIDATION.clear(event.target);
+        }
+      });
+    }
     document.addEventListener("pathway-payment-configured", renderPaymentSummary, { once: true });
     document.addEventListener("click", (event) => {
       const card = event.target.closest("[data-enroll-university]");
@@ -1327,6 +1363,7 @@
     );
     $("#course-options").addEventListener("click", (event) => {
       if (event.target.closest("[data-custom-programme]")) {
+        window.PATHWAY_FORM_VALIDATION.clear($("#course-search"));
         journey.course = "";
         journey.field = "Other / custom programme";
         journey.courseOther = "";
@@ -1340,6 +1377,8 @@
       const item = event.target.closest("[data-course]");
       if (!item) return;
       journey.course = item.dataset.course;
+      window.PATHWAY_FORM_VALIDATION.clear($("#course-search"));
+      window.PATHWAY_FORM_VALIDATION.clear($("#custom-programme"));
       journey.field = item.dataset.field;
       journey.courseOther = "";
       $("#custom-programme-wrap").hidden = true;

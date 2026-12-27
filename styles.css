@@ -1212,6 +1212,23 @@ button {
   }
 }
 
+.field-validation-message {
+  display: block;
+  margin: 6px 0 0;
+  color: #a23a36;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.field-validation-invalid:is(input, select, button) {
+  border-color: #b94b46 !important;
+  box-shadow: 0 0 0 2px rgb(185 75 70 / 16%) !important;
+}
+.field-validation-invalid[type="checkbox"] {
+  outline: 2px solid #b94b46;
+  outline-offset: 3px;
+}
+
 /* Institution admissions details use one compact layout for all directory records. */
 .university-content .institution-summary {
   min-height: 0;
