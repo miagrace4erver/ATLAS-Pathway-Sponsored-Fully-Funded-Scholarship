@@ -4,3 +4,8 @@
 data/
 node_modules/
 npm-debug.log*
+dist/
+.wrangler/
+.dev.vars
+.dev.vars.*
+data/migration-backups/

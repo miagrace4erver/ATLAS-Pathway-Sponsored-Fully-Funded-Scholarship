@@ -1,66 +1,68 @@
 # Pathway Atlas
 
-Pathway Atlas is a multi-page scholarship and institution directory with an enrollment flow and a Node.js backend for LIVE Paystack checkout, server-side verification, and webhook handling.
+Pathway Atlas is a static scholarship and institution directory with an enrollment flow. The existing Node server remains available for local use. Cloudflare Pages Functions provide the production API and use D1 for persistent enrollment/payment state.
 
-## Requirements
+## Local Node development
 
-- Node.js 24 or newer
-- npm
-- A writable local directory for SQLite data
+- Requires Node.js 24 or newer.
+- Copy `.env.example` to `.env` and set local values securely.
+- Run `npm start` and open `http://localhost:3000`.
+- Run `npm test` for the Node and Pages Function checks.
 
-The app has no third-party npm dependencies and no separate frontend bundler. The Node server serves the frontend and API from the same origin.
+The existing `server.js` and SQLite database remain the local Node implementation. Do not copy `.env` or `data/payments.sqlite` into a deployment or commit them.
 
-## Local setup
+## Cloudflare Pages settings
 
-1. Copy `.env.example` to `.env`.
-2. Set `PAYSTACK_SECRET_KEY` to the server-side LIVE secret key, `USD_TO_GHS_RATE` to the approved current rate, and `APP_BASE_URL` to the local app origin for local use.
-3. Run `npm start` and open `http://localhost:3000`.
-4. Run `npm test` for the automated checks.
+Connect this repository to Cloudflare Pages with:
 
-Never commit `.env` or put a Paystack secret key in browser code. `.env.example` contains placeholders only.
-
-## Hosting
-
-Deploy the repository as one Node.js web service. Use Node.js 24 or newer and run `npm start`. There is no production build step or generated output directory; the server serves the existing HTML, CSS, JavaScript, and assets directly. The service listens on `PORT` and binds to `0.0.0.0`. Frontend requests use same-origin relative `/api/...` paths, so no separate frontend API URL or CORS configuration is needed.
-
-Configure these environment variables in the hosting platform:
-
-| Variable | Production use |
+| Setting | Value |
 | --- | --- |
-| `PAYSTACK_SECRET_KEY` | Required LIVE Paystack secret key; keep server-side and private. |
-| `USD_TO_GHS_RATE` | Required existing USD-to-GHS rate. The current configuration yields GHS 59.65 for the displayed USD 5.00 fee. |
-| `APP_BASE_URL` | Required deployed HTTPS origin, with no path suffix. The server derives the callback URL as `/api/payments/return`. |
-| `PORT` | Usually supplied by the host; the app defaults to `3000`. |
-| `NODE_ENV` | Set to `production`. |
-| `DATA_DIR` | Writable persistent volume mount for `payments.sqlite`; do not use ephemeral storage for production payment records. |
-| `SERVICE_TERMS_URL` | Optional published HTTPS terms page. |
-| `REFUND_POLICY_URL` | Optional published HTTPS refund policy. |
-| `SUPPORT_EMAIL` | Optional customer support email. |
-| `SUPPORT_PHONE` | Optional customer support phone. |
+| Framework preset | None |
+| Root directory | Repository root |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Install command | `npm ci` |
 
-Configure the Paystack LIVE webhook URL in the Paystack dashboard as:
+The build copies only the public pages, frontend scripts, styles, and assets into `dist`. It also writes `dist/_routes.json`, which sends `/api/*` requests to Pages Functions while static assets stay on the asset path. Backend source, local database files, tests, environment files, and package metadata are not in `dist`.
 
-`https://<production-host>/api/payments/webhook`
+Pages Functions are defined under `functions/`. Bind the production D1 database in the Pages project under **Settings → Bindings → D1 database** using binding name `DB`. Apply `migrations/0001_initial_schema.sql` to that D1 database before using the API.
 
-The successful return callback is derived from `APP_BASE_URL` as:
+## Cloudflare production settings
 
-`https://<production-host>/api/payments/return`
+Add these values under the Pages project’s production Variables and Secrets settings:
 
-The application provides `GET /api/health` for a process health check and `GET /api/payment-config` for non-secret public checkout terms. Do not expose the secret key through hosting logs or client-side configuration.
+| Name | Setting |
+| --- | --- |
+| `PAYSTACK_SECRET_KEY` | Encrypted secret containing the existing LIVE Paystack secret. Never expose it to browser code. |
+| `APP_BASE_URL` | Production HTTPS origin, without a path suffix. |
+| `USD_TO_GHS_RATE` | Approved existing conversion rate; current charge calculation yields GHS 59.65 for USD 5.00. |
+| `SERVICE_TERMS_URL` | Optional HTTPS terms page. |
+| `REFUND_POLICY_URL` | Optional HTTPS refund policy. |
+| `SUPPORT_EMAIL` | Optional public support email. |
+| `SUPPORT_PHONE` | Optional public support phone. |
 
-## Payment and database notes
+`DB` is a D1 binding, not an environment-variable value. `PORT`, `DATA_DIR`, and `NODE_ENV` are not needed by the Pages Functions. Frontend API requests remain same-origin and relative.
 
-Checkout initialization sends the enrollment to Paystack's LIVE API and redirects to Paystack's returned hosted checkout URL. The backend verifies the reference, amount, currency, and enrollment association before recording a successful payment. The webhook uses the raw request body and the Paystack HMAC SHA-512 signature. Callback returns alone do not mark a payment successful.
+Set the Paystack LIVE webhook URL to `https://<production-host>/api/payments/webhook`. The callback URL is derived from `APP_BASE_URL` as `https://<production-host>/api/payments/return`.
 
-SQLite is stored under `DATA_DIR` (default `./data`). Production must attach a persistent writable volume at that path. Back up the payment database according to the hosting provider's persistent-storage guidance.
+## Existing SQLite data migration
+
+The D1 migration contains schema only. It does not contain enrollment data. The guarded utility makes and verifies a local SQLite backup, exports records to an ephemeral private SQL file, imports them idempotently, then checks counts, statuses, the migration marker, and payment associations. Personal values are never printed. The generated export is deleted after the import attempt. The original SQLite database is not deleted or modified. Backups are kept under ignored `data/migration-backups/`.
+
+Do not run the import until the production D1 database has been created, its schema has been applied, and the record migration has been explicitly authorized. The required command is:
+
+```sh
+node scripts/migrate-sqlite-to-d1.js --apply --confirm-production-migration --database <d1-database-name>
+```
+
+The command uses Wrangler’s existing Cloudflare authentication. Without both confirmation flags, it performs no database action.
 
 ## Verification
 
 ```sh
+npm ci
+npm run build
 npm test
-node --check server.js
-node --check script.js
-node --check payment-adapter.js
 ```
 
-There is no separate frontend build command in this repository.
+For local Pages Function development, use Wrangler with a local D1 binding and local persistence. Do not connect development to the production D1 database. Automated Paystack tests use stub responses; they do not initiate LIVE transactions.
