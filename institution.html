@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#102b50" />
+    <meta name="description" content="Explore an institution profile and its specifically linked scholarship opportunities." />
+    <title>Institution profile | Pathway Atlas</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="universities.js" defer></script>
+    <script src="scholarships.js" defer></script>
+    <script src="institution-page.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header site-header-detail">
+      <a class="wordmark" href="index.html" aria-label="Pathway Atlas home"><img src="assets/brand/pathway-atlas-scholarship-logo.png" alt="Pathway Atlas" width="1774" height="887" /></a>
+      <nav class="site-nav page-nav" aria-label="Main navigation"><a href="scholarship.html">Scholarships</a><a href="index.html#directory">Institutions</a><a href="index.html#pathway">Education pathways</a></nav>
+    </header>
+    <main class="detail-page" id="institution-page">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="index.html#directory">Institutions</a><span aria-hidden="true">/</span><span id="institution-breadcrumb">Institution profile</span></nav>
+      <header class="detail-hero"><p class="eyebrow">INSTITUTION PROFILE</p><h1 id="institution-name">Institution</h1><p class="detail-country" id="institution-country"></p><p class="detail-intro">Explore this institution and review scholarship opportunities specifically associated with it.</p><a class="button button-gold" id="institution-enroll" href="index.html">BEGIN ENROLLMENT <span aria-hidden="true">&#8599;</span></a></header>
+      <section class="detail-section" aria-labelledby="institution-opportunities-title"><div class="detail-section-heading"><p class="eyebrow">FULLY FUNDED OPPORTUNITY DASHBOARD</p><h2 id="institution-opportunities-title">Fully funded scholarships</h2><p>Confirm current award terms and eligibility with the provider. Scholarship selection and institution admission are separate decisions.</p></div><div class="opportunity-grid" id="institution-opportunities"></div><p class="detail-no-matches" id="institution-no-matches" hidden>No verified fully funded scholarship listings are currently linked to this institution.</p><a class="text-link" href="scholarship.html">Explore fully funded scholarships <span aria-hidden="true">&#8599;</span></a></section>
+      <section class="detail-section detail-note"><p class="eyebrow">ADMISSIONS</p><h2>Study offerings and admission requirements</h2><p>Course offerings, entry requirements, intake dates and application procedures vary by institution, programme and applicant. Confirm details with the institution before applying.</p></section>
+      <section class="detail-section capacity-section" id="institution-metrics" hidden aria-labelledby="institution-metrics-title"><p class="eyebrow">PUBLISHED INTAKE INFORMATION</p><h2 id="institution-metrics-title">Application and place details</h2><dl class="metrics-grid" id="institution-metric-values"></dl></section>
+    </main>
+    <footer class="site-footer"><a class="wordmark" href="index.html" aria-label="Pathway Atlas home"><img src="assets/brand/pathway-atlas-scholarship-logo.png" alt="Pathway Atlas" width="1774" height="887" loading="lazy" /></a><p>A World of Opportunity. A Chance for Every Learner.</p></footer>
+  </body>
+</html>

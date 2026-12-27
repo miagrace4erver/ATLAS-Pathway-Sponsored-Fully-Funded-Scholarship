@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#102b50" />
+    <meta
+      name="description"
+      content="Discover global scholarships, education funding, institutions and pathways for every learning stage with Pathway Atlas."
+    />
+    <title>Pathway Atlas | Global Scholarships &amp; Education Pathways</title>
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="countries.js" defer></script>
+    <script src="universities.js" defer></script>
+    <script src="scholarships.js" defer></script>
+    <script src="programme-catalogue.js" defer></script>
+    <script src="assets/vendor/libphonenumber-js.max.js" defer></script>
+    <script src="payment-adapter.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#directory">Skip to the institution directory</a>
+    <header class="site-header">
+      <a class="wordmark" href="#home" aria-label="Pathway Atlas home"
+        ><img src="assets/brand/pathway-atlas-scholarship-logo.png" alt="Pathway Atlas" width="1774" height="887" fetchpriority="high" /></a
+      >
+      <button
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="site-nav"
+      >
+        <i></i><i></i><i></i>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="#scholarship-intro">Scholarships</a><a href="#directory">Institutions</a><a href="#pathway">Education pathways</a><a href="#how">How it works</a>
+        <a class="nav-button" href="#directory">ENROLL NOW <span aria-hidden="true">&#8599;</span></a>
+      </nav>
+    </header>
+    <main id="home">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow">GLOBAL SCHOLARSHIPS &amp; EDUCATION PATHWAYS</p>
+          <h1 id="hero-title">Your Future Deserves<br /><em>A Fully Funded Opportunity.</em></h1>
+          <p class="hero-intro">Discover international scholarship opportunities, explore leading universities and take your next step towards studying abroad.</p>
+          <div class="hero-actions">
+            <a class="button button-gold" href="#scholarship-intro">DISCOVER SCHOLARSHIPS <span aria-hidden="true">&#8599;</span></a>
+            <a class="hero-secondary" href="#directory">Explore institutions <span aria-hidden="true">&#8594;</span></a>
+          </div>
+          <div class="hero-foot"><span>FULLY FUNDED SCHOLARSHIP OPPORTUNITIES</span><span>ELIGIBILITY AND TERMS VARY BY PROVIDER</span></div>
+        </div>
+        <div class="hero-art">
+          <img src="assets/universities/campus-02.jpg" alt="Graduates celebrating together after a ceremony" fetchpriority="high" />
+        </div>
+      </section>
+
+      <section
+        class="brand-marquee"
+        aria-label="International education and fully funded scholarship opportunities"
+      >
+        <p class="sr-only">
+          Discover your next educational pathway. Fully funded scholarship opportunities. Explore international education. Find your next academic opportunity. Your future starts here.
+        </p>
+        <div class="marquee-viewport" aria-hidden="true">
+          <div class="marquee-track">
+            <div class="marquee-group">
+              <span>DISCOVER YOUR NEXT EDUCATIONAL PATHWAY.</span
+              ><b>FULLY FUNDED SCHOLARSHIP OPPORTUNITIES.</b
+              ><span>EXPLORE INTERNATIONAL EDUCATION.</span
+              ><b>FIND YOUR NEXT ACADEMIC OPPORTUNITY.</b
+              ><span>YOUR FUTURE STARTS HERE.</span>
+            </div>
+            <div class="marquee-group">
+              <span>DISCOVER YOUR NEXT EDUCATIONAL PATHWAY.</span
+              ><b>FULLY FUNDED SCHOLARSHIP OPPORTUNITIES.</b
+              ><span>EXPLORE INTERNATIONAL EDUCATION.</span
+              ><b>FIND YOUR NEXT ACADEMIC OPPORTUNITY.</b
+              ><span>YOUR FUTURE STARTS HERE.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="scholarship-feature" id="scholarship-intro">
+        <div class="scholarship-photo"><img src="assets/universities/campus-08.jpg" alt="Students taking part in a classroom lesson" loading="lazy" /></div>
+        <div class="scholarship-copy"><p class="eyebrow">GLOBAL FULLY FUNDED SCHOLARSHIP OPPORTUNITIES</p><h2>Scholarships<br /><em>for your next</em><br />education step.</h2><p>Explore selected international awards with documented tuition and living support. Eligibility, additional costs and application terms depend on the provider and award.</p><p class="scholarship-note">Review the official award terms to confirm the costs covered for your programme and applicant category.</p></div>
+      </section>
+      <section class="directory section" id="directory" aria-labelledby="directory-title">
+        <h2 class="sr-only" id="directory-title">Explore institutions around the world</h2>
+        <div class="brand-marquee directory-flow" aria-label="Institution discovery">
+          <p class="sr-only">Explore institutions around the world. 200 institutions in the directory. Choose an institution to explore its profile. Begin your pathway.</p>
+          <div class="marquee-viewport" aria-hidden="true">
+            <div class="marquee-track">
+              <div class="marquee-group">
+                <b>EXPLORE INSTITUTIONS AROUND THE WORLD.</b><i>✦</i>
+                <span><b id="university-total">200</b> INSTITUTIONS IN THE DIRECTORY.</span><i>✦</i>
+                <span>CHOOSE AN INSTITUTION TO EXPLORE ITS PROFILE.</span><i>✦</i>
+                <b>BEGIN YOUR PATHWAY.</b>
+              </div>
+              <div class="marquee-group">
+                <b>EXPLORE INSTITUTIONS AROUND THE WORLD.</b><i>✦</i>
+                <span>200 INSTITUTIONS IN THE DIRECTORY.</span><i>✦</i>
+                <span>CHOOSE AN INSTITUTION TO EXPLORE ITS PROFILE.</span><i>✦</i>
+                <b>BEGIN YOUR PATHWAY.</b>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="university-grid" id="university-grid"></div>
+        <div class="pagination-line">
+          <span>DIRECTORY RECORDS &#183; <b id="directory-count">200</b></span
+          ><a href="#home">Back to top &#8593;</a>
+        </div>
+      </section>
+
+      <section class="pathway section" id="pathway">
+        <div class="pathway-image">
+          <img
+            src="assets/universities/campus-12.jpg"
+            alt="A group of smiling students outdoors on a university campus"
+            loading="lazy"
+          />
+        </div>
+        <div class="pathway-copy">
+          <p class="eyebrow">YOUR DIRECTION, YOURS TO CHOOSE</p>
+          <h2>One world.<br /><em>Many ways forward.</em></h2>
+          <p>
+            From JHS and SHS to technical or vocational training, certificates,
+            diplomas, undergraduate study, postgraduate degrees and doctoral
+            research, every learner can map a next step.
+          </p>
+          <a class="text-link" href="#how"
+            >See how enrollment works <span aria-hidden="true">&#8599;</span></a
+          >
+        </div>
+      </section>
+
+      <section class="how section" id="how">
+        <div class="how-heading">
+          <p class="eyebrow">A SIMPLE FIRST STEP</p>
+          <h2>Choose an institution.<br /><em>Map your pathway.</em></h2>
+        </div>
+        <div class="how-steps">
+          <article>
+            <div class="journey-step-head"><span>01</span><svg class="journey-illustration" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 15 20 7l15 8M8 17h24M10 18v14m7-14v14m6-14v14m7-14v14M6 34h28"/><path d="M17 7V4h6v3"/></svg></div>
+            <h3>Discover</h3>
+            <p>Explore universities and education providers in the directory.</p>
+          </article>
+          <article>
+            <div class="journey-step-head"><span>02</span><svg class="journey-illustration" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14"/><path d="m25 15-3 8-8 3 3-8 8-3Z"/><path d="M20 3v3m0 28v3M3 20h3m28 0h3"/></svg></div>
+            <h3>Choose your direction</h3>
+            <p>
+              Select an education level, subject area and course that fit your
+              plans.
+            </p>
+          </article>
+          <article>
+            <div class="journey-step-head"><span>03</span><svg class="journey-illustration" viewBox="0 0 40 40" aria-hidden="true"><path d="M11 5h13l7 7v23H11zM24 5v8h7M16 20h10m-10 5h6"/><path d="m16 30 3 3 7-7"/></svg></div>
+            <h3>Review your details</h3>
+            <p>
+              Review your details before the prepared service-fee stage.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section class="funding-explained section" aria-labelledby="funding-title">
+        <p class="eyebrow">UNDERSTAND THE AWARD</p><h2 id="funding-title">Funding can mean<br /><em>different things.</em></h2>
+        <div class="funding-grid"><article><h3>FULLY FUNDED OPPORTUNITIES</h3><p>Explore awards with documented tuition and living support. The exact package may include accommodation, insurance or travel; confirm the published conditions for each award.</p></article><article><h3>Check each award</h3><p>Eligibility, covered costs and application dates vary by provider, country and programme.</p></article><article><h3>Admission and funding</h3><p>Scholarship selection does not guarantee admission. Applicants must meet both the award and institution requirements.</p></article></div>
+        <p class="trust-note">Provider rules, eligibility, application dates and funding terms can change by programme and intake. Confirm current details with the official provider.</p>
+      </section>
+      <section class="closing-banner">
+        <p class="eyebrow">PATHWAY ATLAS</p>
+        <h2>
+          A world of opportunity.<br /><em>A chance for every learner.</em>
+        </h2>
+        <a class="button button-gold" href="#directory"
+          >Explore educational opportunities <span aria-hidden="true">&#8599;</span></a
+        >
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="wordmark" href="#home" aria-label="Pathway Atlas home"><img src="assets/brand/pathway-atlas-scholarship-logo.png" alt="Pathway Atlas" width="1774" height="887" loading="lazy" /></a>
+          <p>Explore international scholarship opportunities and education pathways, then begin enrollment with an institution that fits your goals.</p>
+        </div>
+        <nav class="footer-links" aria-label="Discover">
+          <h2>Discover</h2>
+          <a href="scholarship.html">Scholarship opportunities</a>
+          <a href="#directory">Institution directory</a>
+          <a href="#pathway">Education pathways</a>
+        </nav>
+        <nav class="footer-links" aria-label="Enrollment information">
+          <h2>Your next step</h2>
+          <a href="#how">How enrollment works</a>
+          <a href="#directory">Begin enrollment</a>
+          <p>Provider eligibility and application requirements vary. Confirm current details with the official provider.</p>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2027 Pathway Atlas. All rights reserved.</span>
+        <span>Scholarship terms and decisions remain with official providers.</span>
+      </div>
+    </footer>
+
+    <dialog
+      class="enrollment-dialog"
+      id="enrollment-dialog"
+      aria-labelledby="enrollment-title"
+    >
+      <div class="dialog-top">
+        <a class="wordmark dialog-wordmark" href="#home" aria-label="Pathway Atlas home"
+          ><img src="assets/brand/pathway-atlas-scholarship-logo.png" alt="Pathway Atlas" width="1774" height="887" /></a
+        ><button
+          class="icon-close"
+          type="button"
+          data-close-enrollment
+          aria-label="Close enrollment"
+        >
+          &#215;
+        </button>
+      </div>
+      <div class="enrollment-main">
+        <div class="enrollment-heading">
+          <p class="eyebrow">YOUR NEXT CHAPTER</p>
+          <h2 id="enrollment-title">Begin enrollment.</h2>
+        </div>
+        <aside class="selected-institution" aria-live="polite">
+          <div>
+            <small>YOUR SELECTED INSTITUTION</small
+            ><strong id="selected-university-name">University</strong
+            ><span id="selected-university-country">Country</span>
+          </div>
+        </aside>
+        <div class="step-heading">
+          <span id="step-number">01</span>
+          <span class="step-arrow" aria-hidden="true">&#8635;</span>
+          <div>
+            <small id="step-kicker">CURRENT EDUCATIONAL LEVEL</small>
+            <h3 id="step-title">What is your current educational level?</h3>
+          </div>
+        </div>
+        <ol class="progress-list" id="progress-list" aria-label="Enrollment progress"></ol>
+        <form id="enrollment-form" novalidate>
+          <section class="enrollment-step" data-enrollment-step="0">
+            <p class="step-help">
+              First choose the country where you studied. Then choose the level
+              using that education system’s terminology.
+            </p>
+            <div class="country-picker" data-picker="educationCountry">
+              <label for="educationCountry-trigger">Country of current or most recent education</label>
+              <button class="country-trigger" id="educationCountry-trigger" type="button" aria-expanded="false" aria-controls="educationCountry-menu"><span id="educationCountry-value">Choose a country</span><span class="dropdown-chevron" aria-hidden="true"></span></button>
+              <div class="country-menu" id="educationCountry-menu" hidden>
+                <label class="country-search-wrap"><input type="search" class="country-search" id="educationCountry-search" placeholder="Search countries..." aria-label="Search countries of education" /><span class="country-search-icon" aria-hidden="true"></span></label>
+                <div class="country-options" id="educationCountry-options" role="listbox" aria-label="Countries of education"></div>
+              </div>
+              <label class="custom-answer" id="educationCountry-other-wrap" hidden>Can't find your country? Enter it manually<input id="educationCountry-other" maxlength="100" placeholder="Type your country name..." /></label>
+            </div>
+            <label class="select-field" for="current-level-select">Current educational level
+              <select id="current-level-select" required aria-label="Current educational level"></select>
+            </label>
+            <label class="custom-answer" id="current-level-other-wrap" hidden
+              >Tell us your current educational level<input
+                id="current-level-other"
+                maxlength="100"
+                placeholder="Enter your current education level"
+            /></label>
+          </section>
+          <section class="enrollment-step" data-enrollment-step="1" hidden>
+            <p class="step-help">
+              Choose the next step that follows your education. Programme
+              suggestions are for discovery, not confirmed university offerings.
+            </p>
+            <label class="select-field" for="desired-level-select">Desired education level
+              <select id="desired-level-select" required aria-label="Desired education level"><option value="">Choose your current level first</option></select>
+            </label>
+            <label class="custom-answer" id="desired-level-other-wrap" hidden
+              >Tell us the next study level you want<input
+                id="desired-level-other"
+                maxlength="100"
+                placeholder="Type your answer here..."
+            /></label>
+          </section>
+          <section class="enrollment-step" data-enrollment-step="2" hidden>
+            <p class="step-help">Tap the arrow to browse programmes or type to search. Results are grouped by discipline and study level; confirm current offerings with the institution before applying.</p>
+            <label class="course-search-label" for="course-search">Programme / Course of Study</label>
+            <div class="course-search-control">
+              <input
+                id="course-search"
+                type="search"
+                autocomplete="off"
+                aria-controls="course-options"
+                aria-expanded="false"
+                role="combobox"
+                aria-autocomplete="list"
+                maxlength="120"
+                placeholder="Enter your preferred course or programme..."
+              /><button
+                type="button"
+                id="course-toggle"
+                aria-label="Show course options"
+                aria-expanded="false"
+              >
+                <span class="dropdown-chevron" aria-hidden="true"></span>
+              </button>
+              <span class="course-search-icon" aria-hidden="true"></span>
+            </div>
+            <div
+              class="course-options"
+              id="course-options"
+              role="listbox"
+              aria-label="Programme suggestions"
+              hidden
+            ></div>
+            <label class="custom-programme-field" id="custom-programme-wrap" for="custom-programme" hidden>
+              Your preferred programme
+              <input id="custom-programme" type="text" maxlength="120" autocomplete="off" placeholder="Type your preferred programme..." />
+            </label>
+            <p class="field-help" id="course-count" aria-live="polite">
+              Choose an education level, then search or browse programmes.
+            </p>
+          </section>
+          <section class="enrollment-step" data-enrollment-step="3" hidden>
+            <div class="personal-info-intro">
+              <p class="personal-info-eyebrow">YOUR APPLICATION DETAILS</p>
+              <h4>Welcome to Your Pathway Atlas Journey!</h4>
+              <p>Your personal details will help us keep you connected throughout your scholarship journey. Please provide your correct information so our team can contact you regarding scholarship awards, funding arrangements, travel and transportation coordination, accommodation and payment processing.</p>
+              <p>We want to ensure that when important announcements and approved funding arrangements are ready, we can reach you directly without delays.</p>
+              <p class="personal-info-closing">Your details matter. Make sure every piece of information you provide is accurate and up to date.</p>
+            </div>
+            <p class="dropdown-hint">Tap an arrow to browse country, nationality and calling-code choices.</p>
+            <p class="field-error personal-info-error" id="personal-information-error" role="alert" aria-live="polite" hidden></p>
+            <div class="form-grid personal-grid">
+              <label
+                ><span>Full Legal Name <span class="required-marker" aria-hidden="true">*</span><span class="sr-only"> required</span></span><input
+                  name="fullName"
+                  id="applicant-name"
+                  autocomplete="name"
+                  maxlength="120"
+                  placeholder="Enter your full name as it appears on your official documents..."
+                  required
+              /></label>
+              <label
+                ><span>Email Address <span class="required-marker" aria-hidden="true">*</span><span class="sr-only"> required</span></span><input
+                  name="email"
+                  id="applicant-email"
+                  type="email"
+                  autocomplete="email"
+                  maxlength="254"
+                  placeholder="Enter your active email address..."
+                  required
+              /></label>
+              <div class="country-picker" data-picker="residence">
+                <label for="residence-trigger">Country of residence <span class="required-marker" aria-hidden="true">*</span><span class="sr-only"> required</span></label
+                ><button
+                  class="country-trigger"
+                  id="residence-trigger"
+                  type="button"
+                  aria-required="true"
+                  aria-expanded="false"
+                  aria-controls="residence-menu"
+                >
+                  <span id="residence-value">Select where you currently live...</span
+                  ><span class="dropdown-chevron" aria-hidden="true"></span>
+                </button>
+                <div class="country-menu" id="residence-menu" hidden>
+                    <label class="country-search-wrap"><input type="search" class="country-search" id="residence-search" placeholder="Search countries..." aria-label="Search countries of residence" /><span class="country-search-icon" aria-hidden="true"></span></label>
+                  <div
+                    class="country-options"
+                    id="residence-options"
+                    role="listbox"
+                    aria-label="Country of residence options"
+                  ></div>
+                </div>
+                <label class="custom-answer" id="residence-other-wrap" hidden
+                  >Enter your country of residence<input
+                    id="residence-other"
+                    maxlength="100"
+                    placeholder="Type your country name..."
+                /></label>
+              </div>
+              <div class="country-picker" data-picker="nationality">
+                <label for="nationality-trigger">Nationality <span class="required-marker" aria-hidden="true">*</span><span class="sr-only"> required</span></label
+                ><button
+                  class="country-trigger"
+                  id="nationality-trigger"
+                  type="button"
+                  aria-required="true"
+                  aria-expanded="false"
+                  aria-controls="nationality-menu"
+                >
+                  <span id="nationality-value">Select your nationality...</span
+                  ><span class="dropdown-chevron" aria-hidden="true"></span>
+                </button>
+                <div class="country-menu" id="nationality-menu" hidden>
+                    <label class="country-search-wrap"><input type="search" class="country-search" id="nationality-search" placeholder="Search countries..." aria-label="Search nationalities" /><span class="country-search-icon" aria-hidden="true"></span></label>
+                  <div
+                    class="country-options"
+                    id="nationality-options"
+                    role="listbox"
+                    aria-label="Nationality options"
+                  ></div>
+                </div>
+                <label class="custom-answer" id="nationality-other-wrap" hidden
+                  >Enter your nationality<input
+                    id="nationality-other"
+                    maxlength="100"
+                    placeholder="Type your country name..."
+                /></label>
+              </div>
+              <div class="phone-field">
+                <div class="phone-controls">
+                  <div class="phone-control-field phone-code-field">
+                    <label for="phone-country-button">Country Code <span class="required-marker" aria-hidden="true">*</span><span class="sr-only"> required</span></label>
+                    <button type="button" id="phone-country-button" class="phone-country" aria-required="true" aria-expanded="false" aria-controls="phone-country-panel">
+                      <span id="phone-country-value">Choose a country code</span><span class="dropdown-chevron" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                  <div class="phone-control-field phone-number-field">
+                    <label for="phone-number">Mobile Phone Number <span class="required-marker" aria-hidden="true">*</span><span class="sr-only"> required</span></label>
+                    <input name="phone" id="phone-number" type="tel" inputmode="tel" autocomplete="tel-national" aria-describedby="phone-number-hint" maxlength="24" placeholder="Enter your active mobile number..." required />
+                    <small class="phone-number-hint" id="phone-number-hint">Enter the number in its local format; the selected country code is stored separately.</small>
+                  </div>
+                </div>
+                <div class="phone-country-panel" id="phone-country-panel" hidden>
+                  <div class="phone-search-wrap"><input type="search" id="phone-country-search" placeholder="Search countries or calling codes..." aria-label="Search phone country calling codes" /><span class="country-search-icon" aria-hidden="true"></span></div>
+                  <span id="phone-country-options" role="listbox" aria-label="Calling code country options"></span>
+                </div>
+                <span class="phone-country-other" id="phone-country-other-wrap" hidden>
+                  <label>Country or territory<input type="text" id="phone-country-name" maxlength="100" placeholder="Type your country name..." /></label>
+                  <label>Calling code<input type="text" id="phone-country-other" inputmode="tel" maxlength="5" placeholder="+123" aria-label="Custom international calling code" /></label>
+                </span>
+              </div>
+              <label class="custom-answer qualification-field"
+                >Other educational qualification (optional)<input
+                  name="qualification"
+                  id="qualification"
+                  maxlength="160"
+                  placeholder="Qualification details, if relevant"
+              /></label>
+            </div>
+            <label class="contact-consent"
+              ><input type="checkbox" id="contact-consent" /><span
+                ><b>I agree that Pathway Atlas may use these details for essential enrollment and application communications.</b></span
+              ></label
+            >
+          </section>
+          <section class="enrollment-step" data-enrollment-step="4" hidden>
+            <p class="step-help">
+              Check your details and use Back to make corrections. These contact details are for essential enrollment and application communications.
+            </p>
+            <div class="personal-success" id="personal-information-success" role="status" aria-live="polite" hidden>
+              <span class="personal-success-mark" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m5 12.5 4.4 4.2L19 7.5" /></svg></span>
+              <span><strong>Information Completed</strong><small>Your information has been successfully recorded.</small></span>
+            </div>
+            <dl class="review-list" id="review-list"></dl>
+            <label class="review-consent" id="review-confirmation">
+              <input type="checkbox" id="review-consent" />
+              <span>I have reviewed these details and they are correct.</span>
+            </label>
+          </section>
+          <section class="enrollment-step" data-enrollment-step="5" hidden>
+            <div class="fee-card">
+              <div class="fee-card-heading">
+                <div>
+                  <p class="fee-eyebrow">ENROLLMENT SERVICE FEE</p>
+                  <h3>Enrollment Processing &amp; Application-Support Service Fee</h3>
+                </div>
+              </div>
+              <p class="fee-intro">This service fee contributes towards Atlas enrollment processing, application support and related application-preparation assistance.</p>
+
+              <section class="service-fee-total" aria-label="Configured service fee">
+                <span>Service Fee</span>
+                <strong><span id="service-fee-amount">$5.00</span> <small id="service-fee-currency">USD</small></strong>
+                <p id="service-fee-local-amount">GHS 59.65</p>
+              </section>
+
+              <p class="payment-not-configured" id="payment-not-configured" hidden></p>
+              <p class="payment-gateway-message" id="payment-gateway-message" role="status" aria-live="polite" hidden></p>
+              <p class="payment-contact-details">Review the <a id="service-terms-link" hidden>Terms of Service</a> and <a id="refund-policy-link" hidden>Refund Policy</a> before payment.</p>
+            </div>
+          </section>
+          <section
+            class="enrollment-step confirmation-step"
+            data-enrollment-step="6"
+            hidden
+          >
+            <p class="step-kicker">07 / FINAL CONFIRMATION</p>
+            <h3>Your details are ready for the next step.</h3>
+            <p class="confirmation-copy">
+              This preview has not submitted an application or payment. No application reference or scholarship decision has been issued. Any later provider updates, such as progress, deadlines, interviews or decisions, depend on the provider's process and your eligibility.
+            </p>
+            <div class="next-step-card">
+              <b>WHAT TO DO NEXT</b>
+              <p>
+                Review the selected institution&#8217;s official admissions
+                information and its scholarship conditions before applying.
+              </p>
+              <span id="confirmation-institution"></span>
+            </div>
+          </section>
+          <div class="enrollment-actions">
+            <button
+              class="button button-quiet"
+              type="button"
+              id="enrollment-back"
+              hidden
+            >
+              BACK</button
+            ><button
+              class="button button-navy"
+              type="button"
+              id="enrollment-next"
+            >
+              CONTINUE <span aria-hidden="true">&#8599;</span></button
+          </div>
+        </form>
+      </div>
+    </dialog>
+    <dialog class="discard-dialog" id="discard-confirmation" aria-labelledby="discard-title" aria-describedby="discard-description">
+      <h2 id="discard-title">Leave enrollment?</h2>
+      <p id="discard-description">Your entered details will be cleared if you leave now.</p>
+      <div class="discard-actions">
+        <button class="button button-quiet" type="button" id="keep-enrolling">KEEP EDITING</button>
+        <button class="button button-navy" type="button" id="discard-enrollment">DISCARD DETAILS</button>
+      </div>
+    </dialog>
+  </body>
+</html>

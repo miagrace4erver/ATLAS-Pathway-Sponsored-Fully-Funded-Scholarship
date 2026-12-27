@@ -1,0 +1,13 @@
+{
+  "name": "pathway-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pathway Atlas website and secure LIVE Paystack payment backend",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}

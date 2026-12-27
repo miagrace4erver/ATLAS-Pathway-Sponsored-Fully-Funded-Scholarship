@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="430" viewBox="0 0 720 430" role="img" aria-labelledby="title description">
+  <title id="title">A path toward new possibilities</title>
+  <desc id="description">An open book rests beneath a warm sunrise, with a winding gold path climbing toward distant hills.</desc>
+  <rect width="720" height="430" fill="#e8e6df"/>
+  <circle cx="534" cy="117" r="68" fill="#d7be85" opacity=".82"/>
+  <path d="M0 276 115 211l100 53 91-101 87 68 86-66 124 74 117-54v245H0Z" fill="#b9c0ba"/>
+  <path d="m0 321 130-67 110 48 112-92 96 73 111-59 161 86v120H0Z" fill="#8e9a92"/>
+  <path d="M281 430c21-54 71-72 80-109 12-48-48-70-28-107 18-32 78-29 81-70 1-16-9-30-24-45" fill="none" stroke="#f4ecd9" stroke-width="48" stroke-linecap="round"/>
+  <path d="M281 430c21-54 71-72 80-109 12-48-48-70-28-107 18-32 78-29 81-70 1-16-9-30-24-45" fill="none" stroke="#c7a35e" stroke-width="4" stroke-linecap="round" stroke-dasharray="5 10"/>
+  <path d="M84 306c85-31 154-30 233 5 28 13 53 24 82 23 58-1 102-43 171-41 27 1 48 8 66 17v91c-21-17-46-25-75-25-58 0-101 41-159 42-33 0-62-14-92-29-73-37-140-35-226-3Z" fill="#fffdf8" stroke="#d6d0c3" stroke-width="3"/>
+  <path d="M399 335c62-3 104-43 167-42 28 0 50 9 70 22v87c-19-16-43-24-72-23-61 0-103 41-162 42-32 0-60-13-87-28-2-19 2-38 9-56 27 13 49 0 75-2Z" fill="#f8f4e9"/>
+  <path d="M402 329c0 35-5 63-18 91M103 324c78-25 144-20 208 12M120 351c63-16 115-9 165 13M476 351c41-18 79-22 118-14M474 377c44-19 82-20 121-8" fill="none" stroke="#dcd8cb" stroke-width="3" stroke-linecap="round"/>
+  <path d="m194 280 15-18 12 17m301-67 10-15 12 17" fill="none" stroke="#c7a35e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
