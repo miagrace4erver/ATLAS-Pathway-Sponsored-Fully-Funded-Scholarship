@@ -120,11 +120,14 @@ test("displays the configured GHS charge and does not require optional policy or
     const config = await (await fetch(`${base}/api/payment-config`)).json();
     const page = await (await fetch(`${base}/`)).text();
     const adapter = fs.readFileSync(path.join(__dirname, "..", "payment-adapter.js"), "utf8");
+    const reviewStep = page.match(/<section class="enrollment-step" data-enrollment-step="4"[\s\S]*?<\/section>/)?.[0] || "";
+    const paymentStep = page.match(/<section class="enrollment-step" data-enrollment-step="5"[\s\S]*?<\/section>/)?.[0] || "";
     assert.equal(config.configured, true);
     assert.equal(config.checkoutAmountMinor, 5965);
     assert.equal(config.checkoutCurrency, "GHS");
-    assert.match(page, /\$5\.00/);
-    assert.match(page, /GHS 59\.65/);
+    assert.doesNotMatch(reviewStep, /service fee|\$5\.00|GHS 59\.65/i);
+    assert.match(paymentStep, /\$5\.00/);
+    assert.match(paymentStep, /GHS 59\.65/);
     assert.match(adapter, /config\.checkoutAmountMinor \/ 100/);
   } finally {
     for (const key of optional) { if (saved[key] === undefined) delete process.env[key]; else process.env[key] = saved[key]; }

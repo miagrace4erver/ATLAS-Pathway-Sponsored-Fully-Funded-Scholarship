@@ -116,6 +116,7 @@ test("review confirmation auto-selects only on Continue and leaves the service f
   assert.match(review, /I have reviewed these details and they are correct\./);
   assert.doesNotMatch(review, /checked(?:\s|\/|>)/i);
   assert.doesNotMatch(review, /service-fee|\$5\.00|GHS 59\.65/i);
+  assert.doesNotMatch(script, /Planned service fee|\["Service Fee"/i);
   assert.doesNotMatch(review, /Scholarship notices depend on provider timelines|your application status and eligibility/i);
   assert.match(payment, /service-fee-total/);
   assert.match(html, /I agree that Pathway Atlas may use these details for essential enrollment and application communications\./);

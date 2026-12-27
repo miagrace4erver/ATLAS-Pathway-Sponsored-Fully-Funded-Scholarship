@@ -1263,7 +1263,6 @@
         ["Mobile phone number", $("#phone-number").value.trim()],
         ["Country of residence", pickerValue("residence")],
         ["Nationality", pickerValue("nationality")],
-        ["Planned service fee", `${formatMoney(ENROLLMENT_SERVICE_FEE.amountMinor, ENROLLMENT_SERVICE_FEE.currency)} ${ENROLLMENT_SERVICE_FEE.currency}`],
         [
           "Other educational qualification",
           $("#qualification").value.trim() || "Not provided",
